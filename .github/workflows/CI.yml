@@ -28,3 +28,7 @@ jobs:
           cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
       - run: pixi run DJ_package
       - run: pixi run DJ_pre_commit
+      # Smoke-test the contributor-facing CLI from the README walkthrough
+      - run: pixi run DJ_list
+      - run: pixi run DJ_explain --validate
+      - run: pixi run DJ_explain DJ_RAG_without_memory

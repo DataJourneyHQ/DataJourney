@@ -24,15 +24,17 @@ pixi run DJ_list
 pixi run DJ_explain
 pixi run DJ_explain DJ_RAG_without_memory
 pixi run DJ_explain --category RAG
-pixi run datajourney explain --validate
+pixi run DJ_explain --validate
 ```
 
-For model-backed workflows only, export the needed credentials first. For GitHub Models:
+For model-backed workflows only, export the needed credentials first. Most AI workflows use GitHub Models, which needs a GitHub token with **Models: read** permission:
 
 ```shell
 export GITHUB_TOKEN="your-token"
 pixi run GIT_TOKEN_CHECK
 ```
+
+`DJ_prompt_enhancer` uses the Hugging Face router, so export `HF_TOKEN` instead. Run `pixi run DJ_explain <workflow>` to see exactly what a workflow needs.
 
 ## 2. Read The Contributor Notes
 
@@ -53,7 +55,7 @@ The easiest first contribution is improving the explanation layer:
 - Open `analytics_framework/workflows/workflow_catalog.json`.
 - Pick one workflow from `pixi run DJ_list`.
 - Improve the prerequisites, expected output, common errors, next steps, or related files.
-- Run `pixi run datajourney explain --validate`.
+- Run `pixi run DJ_explain --validate`.
 - Run `pixi run DJ_explain WORKFLOW_NAME` to inspect your change in the CLI.
 
 Good starter areas:

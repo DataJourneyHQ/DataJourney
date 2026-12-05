@@ -1,0 +1,588 @@
+{
+  "version": "1.0",
+  "description": "Human-friendly explanations for DataJourney workflows.",
+  "workflows": {
+    "GIT_TOKEN_CHECK": {
+      "title": "Check GitHub Token",
+      "category": "Setup",
+      "status": "implemented",
+      "summary": "Checks whether the GITHUB_TOKEN environment variable is available.",
+      "benefit": "Helps users confirm they can run GitHub model and API-backed workflows before starting.",
+      "design_principle": "Validate credentials before running AI workflows.",
+      "command": "pixi run GIT_TOKEN_CHECK",
+      "prerequisites": [
+        "Pixi environment available",
+        "GITHUB_TOKEN exported for model-backed workflows"
+      ],
+      "inputs": [
+        "GITHUB_TOKEN environment variable"
+      ],
+      "expected_output": [
+        "A success message when the token is present",
+        "A failure message when the token is missing"
+      ],
+      "common_errors": [
+        {
+          "message": "Token not present",
+          "fix": "Create a GitHub token and export it as GITHUB_TOKEN before running model-backed tasks."
+        }
+      ],
+      "next_steps": [
+        "DJ_llm_analysis_gpt_4o",
+        "DJ_RAG_without_memory"
+      ],
+      "related_files": [
+        "pixi.toml"
+      ],
+      "tags": [
+        "setup",
+        "credentials"
+      ]
+    },
+    "DJ_package": {
+      "title": "Install DataJourney Locally",
+      "category": "Setup",
+      "status": "implemented",
+      "summary": "Installs the DataJourney Python package in editable mode.",
+      "benefit": "Makes local package imports work consistently across workflows.",
+      "design_principle": "Package the system before composing workflows.",
+      "command": "pixi run DJ_package",
+      "prerequisites": [
+        "Pixi installed"
+      ],
+      "inputs": [
+        "Local DataJourney source code"
+      ],
+      "expected_output": [
+        "The analytics_framework package is installed in editable mode"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_list",
+        "DJ_explain"
+      ],
+      "related_files": [
+        "setup.py"
+      ],
+      "tags": [
+        "setup",
+        "packaging"
+      ]
+    },
+    "DJ_pre_commit": {
+      "title": "Install Pre-commit Hooks",
+      "category": "Code Quality",
+      "status": "implemented",
+      "summary": "Installs configured pre-commit hooks for code quality checks.",
+      "benefit": "Keeps contributions consistent and easier to review.",
+      "design_principle": "Automate quality checks close to the developer workflow.",
+      "command": "pixi run DJ_pre_commit",
+      "prerequisites": [
+        "Pixi installed",
+        "Repository checked out locally"
+      ],
+      "inputs": [
+        "Pre-commit configuration"
+      ],
+      "expected_output": [
+        "Git hooks are installed in the local repository"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_list"
+      ],
+      "related_files": [
+        ".pre-commit-config.yaml",
+        "pixi.toml"
+      ],
+      "tags": [
+        "quality",
+        "contribution"
+      ]
+    },
+    "DJ_dagster": {
+      "title": "Run Dagster Pipeline",
+      "category": "Pipeline",
+      "status": "implemented",
+      "summary": "Starts a Dagster UI for the DataJourney pipeline example.",
+      "benefit": "Shows how data workflows can be organized, observed, and rerun.",
+      "design_principle": "Use orchestration when workflows need structure and repeatability.",
+      "command": "pixi run DJ_dagster",
+      "prerequisites": [
+        "Pixi installed",
+        "DataJourney package installed locally"
+      ],
+      "inputs": [
+        "Pipeline definition in analytics_framework/pipeline/process.py"
+      ],
+      "expected_output": [
+        "Dagster web UI starts locally",
+        "Pipeline assets and jobs are visible"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_panel_app",
+        "DJ_llm_analysis_gpt_4o"
+      ],
+      "related_files": [
+        "analytics_framework/pipeline/process.py"
+      ],
+      "tags": [
+        "dagster",
+        "pipeline",
+        "orchestration"
+      ]
+    },
+    "DJ_panel_app": {
+      "title": "Build a Panel Dashboard",
+      "category": "Dashboarding",
+      "status": "implemented",
+      "summary": "Runs a Panel dashboard for stock price exploration.",
+      "benefit": "Turns data into an interactive visual surface that users can inspect.",
+      "design_principle": "Dashboards are communication layers, not just charts.",
+      "command": "pixi run DJ_panel_app",
+      "prerequisites": [
+        "Pixi installed",
+        "DataJourney package installed locally"
+      ],
+      "inputs": [
+        "analytics_framework/intake/data/TWLO_stock.csv"
+      ],
+      "expected_output": [
+        "A Panel dashboard is generated or served",
+        "An HTML dashboard artifact may be created"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_fasthtml_app",
+        "DJ_llm_analysis_gpt_4o"
+      ],
+      "related_files": [
+        "analytics_framework/dashboard/stock_price_twilio_app.py"
+      ],
+      "tags": [
+        "dashboard",
+        "panel",
+        "visualization"
+      ]
+    },
+    "DJ_flask_app": {
+      "title": "Run Flask Data Source UI",
+      "category": "Web Application",
+      "status": "implemented",
+      "summary": "Starts a Flask interface for browsing DataJourney data sources.",
+      "benefit": "Shows how cataloged data can be exposed through a simple web application.",
+      "design_principle": "Make system state visible to users.",
+      "command": "pixi run DJ_flask_app",
+      "prerequisites": [
+        "Pixi installed",
+        "DataJourney package installed locally"
+      ],
+      "inputs": [
+        "analytics_framework/intake/catalog_entry.yml"
+      ],
+      "expected_output": [
+        "A local Flask app starts",
+        "Catalog sources are visible in the browser"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_fasthtml_app"
+      ],
+      "related_files": [
+        "analytics_framework/intake/web_ui_flask/app.py"
+      ],
+      "tags": [
+        "flask",
+        "catalog",
+        "web-ui"
+      ]
+    },
+    "DJ_fasthtml_app": {
+      "title": "Run FastHTML Data Source UI",
+      "category": "Web Application",
+      "status": "implemented",
+      "summary": "Starts a FastHTML interface for browsing DataJourney data sources.",
+      "benefit": "Demonstrates a lightweight open-source way to turn catalog metadata into a usable app.",
+      "design_principle": "Expose reusable data building blocks through simple interfaces.",
+      "command": "pixi run DJ_fasthtml_app",
+      "prerequisites": [
+        "Pixi installed",
+        "DataJourney package installed locally"
+      ],
+      "inputs": [
+        "analytics_framework/intake/catalog_entry.yml"
+      ],
+      "expected_output": [
+        "A local FastHTML app starts",
+        "Available catalog sources are displayed"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_panel_app",
+        "DJ_RAG_without_memory"
+      ],
+      "related_files": [
+        "analytics_framework/intake/web_ui_fasthtml/app.py"
+      ],
+      "tags": [
+        "fasthtml",
+        "catalog",
+        "web-ui"
+      ]
+    },
+    "DJ_mito_app": {
+      "title": "Explore Data with Mito",
+      "category": "EDA",
+      "status": "implemented",
+      "summary": "Launches a notebook-based Mito experience for interactive exploratory data analysis.",
+      "benefit": "Helps users inspect data manually before automating dashboards, pipelines, or AI workflows.",
+      "design_principle": "Explore before automating.",
+      "command": "pixi run DJ_mito_app",
+      "prerequisites": [
+        "Pixi installed",
+        "DataJourney package installed locally",
+        "Jupyter notebook command available"
+      ],
+      "inputs": [
+        "usage_guide/mito_exp.ipynb"
+      ],
+      "expected_output": [
+        "A Jupyter notebook opens",
+        "The Mito interface is available for interactive data exploration"
+      ],
+      "common_errors": [
+        {
+          "message": "jupyter-notebook not found",
+          "fix": "Install or add the notebook dependency to the environment before running DJ_mito_app."
+        }
+      ],
+      "next_steps": [
+        "DJ_panel_app",
+        "DJ_llm_analysis_gpt_4o"
+      ],
+      "related_files": [
+        "usage_guide/mito_exp.ipynb"
+      ],
+      "tags": [
+        "eda",
+        "mito",
+        "notebook"
+      ]
+    },
+    "DJ_llm_analysis_gpt_4o": {
+      "title": "Analyze Data with GPT-4o Mini",
+      "category": "AI Data Analysis",
+      "status": "implemented",
+      "summary": "Runs an LLM-backed data analysis example using GPT-4o mini.",
+      "benefit": "Shows how a language model can assist with analytical interpretation over structured data.",
+      "design_principle": "Use AI to augment analysis, not replace data grounding.",
+      "command": "pixi run DJ_llm_analysis_gpt_4o",
+      "prerequisites": [
+        "Pixi installed",
+        "GITHUB_TOKEN exported (GitHub token with Models: read permission)"
+      ],
+      "inputs": [
+        "Example dataset and analysis prompt"
+      ],
+      "expected_output": [
+        "A model-generated analysis response in the terminal"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_advance_llm_analysis",
+        "DJ_panel_app"
+      ],
+      "related_files": [
+        "analytics_framework/ai_modeling/analyse_my_data__gpt_4o_mini.py"
+      ],
+      "tags": [
+        "llm",
+        "analysis"
+      ]
+    },
+    "DJ_advance_llm_analysis": {
+      "title": "Advanced Coral Bleaching Analysis",
+      "category": "AI Data Analysis",
+      "status": "implemented",
+      "summary": "Runs an advanced LLM analysis example over coral bleaching data.",
+      "benefit": "Demonstrates how domain datasets can be paired with AI-assisted interpretation.",
+      "design_principle": "Pair domain context with model reasoning.",
+      "command": "pixi run DJ_advance_llm_analysis",
+      "prerequisites": [
+        "Pixi installed",
+        "GITHUB_TOKEN exported (GitHub token with Models: read permission)"
+      ],
+      "inputs": [
+        "analytics_framework/intake/data/global_bleaching_environmental.csv"
+      ],
+      "expected_output": [
+        "A model-generated analysis response in the terminal"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_panel_app",
+        "DJ_dagster"
+      ],
+      "related_files": [
+        "analytics_framework/ai_modeling/advance_analysis_coral_bleeching__meta_Llama_3.py"
+      ],
+      "tags": [
+        "llm",
+        "analysis",
+        "coral"
+      ]
+    },
+    "DJ_hello_world_langchain": {
+      "title": "Hello World with LangChain",
+      "category": "LLM Example",
+      "status": "implemented",
+      "summary": "Runs a minimal LangChain example.",
+      "benefit": "Introduces the idea of composing model calls through an LLM framework.",
+      "design_principle": "Start with the smallest runnable model workflow.",
+      "command": "pixi run DJ_hello_world_langchain",
+      "prerequisites": [
+        "Pixi installed",
+        "GITHUB_TOKEN exported (GitHub token with Models: read permission)"
+      ],
+      "inputs": [
+        "A simple LangChain prompt"
+      ],
+      "expected_output": [
+        "A basic LLM response from the LangChain example"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_RAG_without_memory",
+        "DJ_prompt_enhancer"
+      ],
+      "related_files": [
+        "analytics_framework/langchain/hello_world_lc.py"
+      ],
+      "tags": [
+        "langchain",
+        "llm"
+      ]
+    },
+    "DJ_spanish_eng_translation": {
+      "title": "Translate Spanish to English",
+      "category": "LLM Example",
+      "status": "implemented",
+      "summary": "Runs a translation example using DeepSeek-R1.",
+      "benefit": "Shows a simple task-specific AI workflow before moving to larger data applications.",
+      "design_principle": "Use focused examples to understand model behavior.",
+      "command": "pixi run DJ_spanish_eng_translation",
+      "prerequisites": [
+        "Pixi installed",
+        "GITHUB_TOKEN exported (GitHub token with Models: read permission)"
+      ],
+      "inputs": [
+        "Spanish text prompt"
+      ],
+      "expected_output": [
+        "English translation output in the terminal"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_prompt_enhancer"
+      ],
+      "related_files": [
+        "analytics_framework/ai_modeling/demo_spanish_translation__deepseek_r1.py"
+      ],
+      "tags": [
+        "translation",
+        "llm"
+      ]
+    },
+    "DJ_sync_dataset_trees": {
+      "title": "Sync Trees Dataset",
+      "category": "Data Ingestion",
+      "status": "implemented",
+      "summary": "Downloads the sample trees dataset into the local data folder.",
+      "benefit": "Shows how DataJourney can bring external data into a repeatable local structure.",
+      "design_principle": "Make data acquisition reproducible.",
+      "command": "pixi run DJ_sync_dataset_trees",
+      "prerequisites": [
+        "Pixi installed",
+        "Network access available"
+      ],
+      "inputs": [
+        "Remote CSV URL"
+      ],
+      "expected_output": [
+        "trees.csv is downloaded into analytics_framework/intake/data"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_llm_analysis_gpt_4o",
+        "DJ_RAG_without_memory"
+      ],
+      "related_files": [
+        "analytics_framework/intake/data/trees.csv"
+      ],
+      "tags": [
+        "data",
+        "ingestion"
+      ]
+    },
+    "DJ_chromadb_gen_embedding": {
+      "title": "Generate ChromaDB Embeddings",
+      "category": "Vector Retrieval",
+      "status": "implemented",
+      "summary": "Builds embeddings for a ChromaDB-backed query engine.",
+      "benefit": "Prepares text data for semantic search and RAG workflows.",
+      "design_principle": "Retrieve relevant context before asking a model to answer.",
+      "command": "pixi run DJ_chromadb_gen_embedding",
+      "prerequisites": [
+        "Pixi installed",
+        "Network access on first run (ChromaDB downloads its default embedding model)"
+      ],
+      "inputs": [
+        "Text data configured by the RAG setup script"
+      ],
+      "expected_output": [
+        "A local ChromaDB collection is populated with embeddings"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_RAG_without_memory"
+      ],
+      "related_files": [
+        "analytics_framework/rag_system/setup_chroma_vector_db.py"
+      ],
+      "tags": [
+        "rag",
+        "chromadb",
+        "embeddings"
+      ]
+    },
+    "DJ_RAG_without_memory": {
+      "title": "Run RAG Without Conversation Memory",
+      "category": "RAG",
+      "status": "implemented",
+      "summary": "Runs an end-to-end retrieval-augmented generation example without chat memory.",
+      "benefit": "Shows how retrieval can ground model answers in indexed context.",
+      "design_principle": "Separate retrieval from generation so the system is easier to inspect.",
+      "command": "pixi run DJ_RAG_without_memory",
+      "prerequisites": [
+        "Pixi installed",
+        "Embeddings generated with pixi run DJ_chromadb_gen_embedding",
+        "GITHUB_TOKEN exported (GitHub token with Models: read permission)"
+      ],
+      "inputs": [
+        "ChromaDB collection",
+        "User query"
+      ],
+      "expected_output": [
+        "Retrieved context and an answer generated from that context"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_chromadb_gen_embedding",
+        "DJ_prompt_enhancer"
+      ],
+      "related_files": [
+        "analytics_framework/rag_system/rag_without_context_memory.py"
+      ],
+      "tags": [
+        "rag",
+        "retrieval",
+        "llm"
+      ]
+    },
+    "DJ_prompt_enhancer": {
+      "title": "Enhance a Prompt with GPT-OSS",
+      "category": "Prompt Engineering",
+      "status": "implemented",
+      "summary": "Runs a prompt enhancement example powered by gpt-oss-120b.",
+      "benefit": "Shows how prompt design can be turned into a reusable workflow.",
+      "design_principle": "Treat prompts as designed artifacts.",
+      "command": "pixi run DJ_prompt_enhancer",
+      "prerequisites": [
+        "Pixi installed",
+        "HF_TOKEN exported (Hugging Face access token with Inference Providers permission)"
+      ],
+      "inputs": [
+        "analytics_framework/gpt_oss/input_prompt.md"
+      ],
+      "expected_output": [
+        "An enhanced prompt response in the terminal or sample output file"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_llm_analysis_gpt_4o",
+        "DJ_RAG_without_memory"
+      ],
+      "related_files": [
+        "analytics_framework/gpt_oss/prompt_enhancer_oss_gpt_120b.py"
+      ],
+      "tags": [
+        "prompting",
+        "gpt-oss"
+      ]
+    },
+    "DJ_list": {
+      "title": "List DataJourney Workflows",
+      "category": "Discovery",
+      "status": "implemented",
+      "summary": "Prints available Pixi workflows in the repository.",
+      "benefit": "Helps users discover runnable tasks from the terminal.",
+      "design_principle": "Make available capabilities visible.",
+      "command": "pixi run DJ_list",
+      "prerequisites": [
+        "Pixi environment available"
+      ],
+      "inputs": [
+        "pixi.toml"
+      ],
+      "expected_output": [
+        "A table of available workflow names and source directories"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_explain"
+      ],
+      "related_files": [
+        "cli.py",
+        "pixi.toml"
+      ],
+      "tags": [
+        "cli",
+        "discovery"
+      ]
+    },
+    "DJ_explain": {
+      "title": "Explain DataJourney Workflows",
+      "category": "Discovery",
+      "status": "implemented",
+      "summary": "Explains what DataJourney workflows do, why they matter, and what to run next.",
+      "benefit": "Gives users a friendly first layer before they run unfamiliar tasks.",
+      "design_principle": "Teach intent before asking users to execute commands.",
+      "command": "pixi run DJ_explain DJ_RAG_without_memory",
+      "prerequisites": [
+        "Pixi environment available"
+      ],
+      "inputs": [
+        "analytics_framework/workflows/workflow_catalog.json"
+      ],
+      "expected_output": [
+        "A terminal card explaining the selected workflow"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_RAG_without_memory",
+        "DJ_prompt_enhancer",
+        "DJ_llm_analysis_gpt_4o"
+      ],
+      "related_files": [
+        "analytics_framework/workflows/workflow_catalog.json",
+        "analytics_framework/workflows/explain.py"
+      ],
+      "tags": [
+        "cli",
+        "documentation",
+        "ux"
+      ]
+    }
+  }
+}
