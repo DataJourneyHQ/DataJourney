@@ -441,7 +441,8 @@
         "Text data configured by the RAG setup script"
       ],
       "expected_output": [
-        "A local ChromaDB collection is populated with embeddings"
+        "An in-memory ChromaDB collection is built from the YouTube comments dataset",
+        "The comments closest to the query are printed (change it with -q \"your query\")"
       ],
       "common_errors": [],
       "next_steps": [
@@ -466,7 +467,7 @@
       "command": "pixi run DJ_RAG_without_memory",
       "prerequisites": [
         "Pixi installed",
-        "Embeddings generated with pixi run DJ_chromadb_gen_embedding",
+        "Network access on first run (ChromaDB downloads its default embedding model)",
         "GITHUB_TOKEN exported (GitHub token with Models: read permission)"
       ],
       "inputs": [

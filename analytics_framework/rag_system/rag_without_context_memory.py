@@ -1,12 +1,15 @@
 import os
 import pandas as pd
 import numpy as np
-from analytics_framework.langchain.hello_world_lc import get_answer
+from analytics_framework.langchain.hello_world_lc import get_answer, require_github_token
 from setup_chroma_vector_db import yt_data_read_process, chromadb_processing
 
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
 if __name__ == '__main__':
+    # fail fast, before asking for input and building embeddings
+    require_github_token()
+
     # examples to get started
     example_query = "My macbook broke in an accident -> "
     example_prompt = "figure out how to fix this machine with the context from -> "
