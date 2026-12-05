@@ -70,6 +70,9 @@ The important idea: each workflow is not a random demo. It's part of a larger pr
 ## Start With Explain
 
 The first user-facing layer is the DataJourney CLI. It explains what each workflow does before you run it.
+```shell
+pixi run DJ_explain
+```
 
 <p align="center">
   <img src="./assets/cli/datajourney_explain_overview.png" alt="DataJourney explain overview CLI output" width="900">
@@ -79,9 +82,6 @@ The first user-facing layer is the DataJourney CLI. It explains what each workfl
   <img src="./assets/cli/datajourney_explain.png" alt="DataJourney RAG workflow explanation CLI output" width="900">
 </p>
 
-```shell
-pixi run DJ_explain
-```
 
 After installing the local package:
 
