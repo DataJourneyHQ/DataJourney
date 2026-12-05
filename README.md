@@ -36,13 +36,121 @@ The project is both:
 - a learning environment for understanding AI and data system design
 - a practical toolkit for composing open-source workflows into runnable examples
 
-## The Design Model
+Every workflow is a [Pixi](https://pixi.sh) task, and every task has a plain-language explanation you can read before running it.
+
+## Get Started
+
+### 1. Install the prerequisites
+
+- [Git](https://git-scm.com/downloads)
+- [Pixi](https://pixi.sh/latest/#installation): it manages Python and every dependency, so you don't need a separate Python or conda install
+
+### 2. Clone the repository
+
+```shell
+git clone https://github.com/DataJourneyHQ/DataJourney.git
+cd DataJourney
+```
+
+Planning to contribute? [Fork the repository](https://github.com/DataJourneyHQ/DataJourney/fork) first and clone your fork instead.
+
+### 3. Create the environment
+
+```shell
+pixi run DJ_package
+```
+
+The first run creates the Pixi environment (this takes a few minutes) and installs DataJourney into it.
+
+### 4. Ask DataJourney what it can do
+
+`DJ_explain` tells you what each workflow does, why it matters, what it needs, and what to run next.
+
+```shell
+pixi run DJ_explain                              # overview
+pixi run DJ_explain --list                       # every documented workflow
+pixi run DJ_explain --category RAG               # workflows in one category
+pixi run DJ_explain DJ_RAG_without_memory        # full guide for one workflow
+pixi run DJ_list                                 # raw task list from pixi.toml
+```
+
+<p align="center">
+  <img src="./assets/cli/datajourney_explain_overview.png" alt="DataJourney explain overview CLI output" width="900">
+</p>
+
+<p align="center">
+  <img src="./assets/cli/datajourney_explain.png" alt="DataJourney RAG workflow explanation CLI output" width="900">
+</p>
+
+> **Tip:** `pixi run` works from any terminal. If you'd rather type shorter commands, run `pixi shell` once to activate the environment. Then `datajourney explain` is the same as `pixi run DJ_explain`.
+
+### 5. Run your first workflow (no credentials needed)
+
+```shell
+pixi run DJ_fasthtml_app
+```
+
+This starts a small web app over the cataloged datasets. Open the URL printed in the terminal, then stop it with `Ctrl+C`. Other workflows that need no credentials: `DJ_flask_app`, `DJ_panel_app`, `DJ_dagster`, `DJ_sync_dataset_trees`.
+
+## Run the AI Workflows
+
+The model-backed workflows call hosted models, so they need a token. Export it in the same terminal before running the task:
+
+| Token | Used by | How to get it |
+| --- | --- | --- |
+| `GITHUB_TOKEN` | `DJ_llm_analysis_gpt_4o`, `DJ_advance_llm_analysis`, `DJ_spanish_eng_translation`, `DJ_hello_world_langchain`, `DJ_RAG_without_memory` | [GitHub personal access token](https://github.com/settings/personal-access-tokens) with **Models: read** permission ([GitHub Models](https://docs.github.com/en/github-models)) |
+| `HF_TOKEN` | `DJ_prompt_enhancer` | [Hugging Face access token](https://huggingface.co/settings/tokens) with **Inference Providers** permission |
+
+```shell
+export GITHUB_TOKEN="your-token"     # Windows PowerShell: $env:GITHUB_TOKEN="your-token"
+pixi run GIT_TOKEN_CHECK             # confirms the token is visible
+```
+
+Then follow the AI-first path, which shows the core design idea: **prepare context → retrieve → reason over grounded data → make it explainable**.
+
+```shell
+pixi run DJ_chromadb_gen_embedding   # 1. prepare: build the ChromaDB vector store
+pixi run DJ_RAG_without_memory       # 2–3. retrieve relevant context and ask a model about it
+pixi run DJ_prompt_enhancer          # 4. turn a rough prompt into a reusable one (needs HF_TOKEN)
+```
+
+Run `pixi run DJ_explain <workflow>` before any of these to see its expected output and common errors.
+
+## Contribute
+
+New here? The [sprint contributor walkthrough](usage_guide/sprint_contributor_walkthrough.md) takes you from clone to first pull request in four steps. The short version:
+
+1. **Set up once:** finish [Get Started](#get-started) steps 1–4, then install the git hooks:
+
+   ```shell
+   pixi run DJ_pre_commit
+   ```
+
+2. **Pick something small.** The easiest first contribution is improving the explanation layer in `analytics_framework/workflows/workflow_catalog.json`:
+   - clearer prerequisites or credentials for a workflow
+   - common errors and their fixes, especially ones you hit during setup
+   - better expected output, so users know what success looks like
+   - better next steps between workflows
+
+   Or browse the [good first issues](https://github.com/DataJourneyHQ/DataJourney/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22).
+
+3. **Check your change** before opening a pull request:
+
+   ```shell
+   pixi run DJ_explain --validate              # catalog structure is valid
+   pixi run DJ_explain <workflow-you-edited>   # your change reads well in the CLI
+   pixi run pre-commit run --all-files         # same checks the git hooks run
+   ```
+
+4. **Open a pull request** from a branch on your fork, and say which workflow you changed and which checks you ran.
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md), and the [Security Policy](SECURITY.md) before contributing.
+
+## How DataJourney Is Designed
 
 <p align="center">
   <img src="./assets/design/dj_vision.png" alt="DataJourney design vision" width="900">
 </p>
-
-## Design Philosophy
 
 DataJourney follows a LEGO-like design philosophy: small open-source capabilities should be understandable on their own, but more powerful when composed into a coherent system.
 
@@ -67,168 +175,31 @@ Each layer should communicate clearly with the layer above it. That is the desig
 
 The important idea: each workflow is not a random demo. It's part of a larger product journey.
 
-## Start With Explain
+### Workflow metadata
 
-The first user-facing layer is the DataJourney CLI. It explains what each workflow does before you run it.
+The `DJ_explain` CLI is powered by one JSON catalog, `analytics_framework/workflows/workflow_catalog.json`. Each entry records a workflow's summary, benefit, design principle, command, prerequisites, expected output, common errors, next steps, and related files.
 
-<p align="center">
-  <img src="./assets/cli/datajourney_explain_overview.png" alt="DataJourney explain overview CLI output" width="900">
-</p>
-
-<p align="center">
-  <img src="./assets/cli/datajourney_explain.png" alt="DataJourney RAG workflow explanation CLI output" width="900">
-</p>
-
-```shell
-pixi run DJ_explain
-```
-
-After installing the local package:
-
-```shell
-datajourney explain
-```
-
-Try the AI-first path:
-
-```shell
-datajourney explain DJ_RAG_without_memory
-datajourney explain --category RAG
-datajourney explain --list
-```
-
-The `explain` command answers the questions new users usually have:
-
-- What does this workflow do?
-- Why is it useful?
-- What prerequisites do I need?
-- What output should I expect?
-- What should I run next?
-
-## Quick Start
-
-Fork or clone the repository, then enter the project:
-
-```shell
-cd DataJourney
-```
-
-Install Pixi from [prefix.dev](https://prefix.dev/), then activate the environment:
-
-```shell
-pixi shell
-```
-
-Install DataJourney locally:
-
-```shell
-pixi run DJ_package
-```
-
-Explore the toolkit:
-
-```shell
-pixi run DJ_explain
-pixi run DJ_explain -- DJ_RAG_without_memory
-pixi run DJ_explain --category RAG
-pixi run DJ_list
-```
-
-For model-backed workflows, configure a `GITHUB_TOKEN` or the relevant model-provider credentials before running AI tasks.
-
-```shell
-pixi run GIT_TOKEN_CHECK
-```
-
-## AI-First Example Path
-
-If you want to see DataJourney as an AI data-product toolkit, start here:
-
-```shell
-datajourney explain DJ_RAG_without_memory
-datajourney explain DJ_prompt_enhancer
-datajourney explain DJ_llm_analysis_gpt_4o
-```
-
-Then run the workflows when your credentials and prerequisites are ready:
-
-```shell
-pixi run DJ_chromadb_gen_embedding
-pixi run DJ_RAG_without_memory
-pixi run DJ_prompt_enhancer
-```
-
-This path shows the core design idea:
-
-1. prepare context
-2. retrieve relevant information
-3. ask a model to reason over grounded data
-4. turn the behavior into something explainable and reusable
-
-## Workflow Metadata
-
-The CLI is powered by one extensible JSON catalog:
-
-```text
-analytics_framework/workflows/workflow_catalog.json
-```
-
-Each workflow entry describes:
-
-- summary
-- benefit
-- design principle
-- command
-- prerequisites
-- expected output
-- common errors
-- next steps
-- related files
-
-Validate the catalog after editing it:
-
-```shell
-datajourney explain --validate
-```
-
-This makes DataJourney easier to extend because contributors can improve the user experience without changing workflow code.
+So contributors can improve the user experience without touching workflow code.
 
 ## Repository Map
 
 ```text
+cli.py               The DataJourney CLI (DJ_explain, DJ_list, `datajourney`)
+pixi.toml            Environment, dependencies, and every DJ_* task
 analytics_framework/
   ai_modeling/       LLM-backed analysis examples
-  build_agents/      DataJourney demo agents and agent tools
   dashboard/         Panel dashboard examples
+  evalute_llm/       Tracing and LLM evaluation examples
   gpt_oss/           Prompt enhancement examples
-  intake/            Cataloged datasets and web UIs
+  intake/            Cataloged datasets and the Flask / FastHTML web UIs
+  langchain/         LangChain helpers shared by the AI workflows
   pipeline/          Dagster pipeline example
   rag_system/        ChromaDB and RAG examples
-  workflows/         CLI explanation metadata and utilities
-usage_guide/         Notebook-based learning guides
+  reusable_functions/ Shared helpers
+  workflows/         Workflow catalog and explain logic behind the CLI
+usage_guide/         Notebooks and the sprint contributor walkthrough
 assets/              Images used by docs and demos
 ```
-
-## Contributing
-
-The easiest contribution path is improving the explanation layer.
-
-Good first contributions:
-
-- add clearer prerequisites for a workflow
-- add common errors and fixes
-- improve expected output descriptions
-- connect workflows with better next steps
-- improve workflow categories and descriptions
-
-Before opening a pull request, run:
-
-```shell
-datajourney explain --validate
-pixi run DJ_pre_commit
-```
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md) before contributing.
 
 ## License
 
