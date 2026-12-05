@@ -1,25 +1,43 @@
 import os
-from langchain.prompts import PromptTemplate
-from langchain_community.llms import OpenAI
+
+from langchain_core.prompts import PromptTemplate
+from langchain_openai import ChatOpenAI
 
 # NOTE: Using GitHub models here (add your preferred token attribute)
 
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-model_name = "gpt-4o-mini"
+ENDPOINT = "https://models.github.ai/inference"
+MODEL_NAME = "openai/gpt-4o-mini"
 
-llm = OpenAI(
-    base_url=endpoint,
-    api_key=token,
-    model=model_name,
-    temperature=0.7
+MISSING_TOKEN_MESSAGE = (
+    "GITHUB_TOKEN is not set.\n"
+    "Create a GitHub personal access token with 'Models: read' permission, "
+    "export it as GITHUB_TOKEN, then rerun.\n"
+    "Check it with: pixi run GIT_TOKEN_CHECK"
 )
 
-# Step 2: Define a Prompt Template
+# Step 1: Define a Prompt Template
 prompt = PromptTemplate(
     input_variables=["question"],
     template="You are a helpful assistant. Answer the following question in a clear and concise way: {question}"
 )
+
+
+def require_github_token():
+    """Return GITHUB_TOKEN, or exit with a friendly message if it is missing."""
+    token = os.getenv("GITHUB_TOKEN")
+    if not token:
+        raise SystemExit(MISSING_TOKEN_MESSAGE)
+    return token
+
+
+# Step 2: Connect to the model (created on first use so importing never fails)
+def get_llm():
+    return ChatOpenAI(
+        base_url=ENDPOINT,
+        api_key=require_github_token(),
+        model=MODEL_NAME,
+        temperature=0.7,
+    )
 
 
 # Step 3: Create a Function to Get AI Responses
@@ -28,8 +46,8 @@ def get_answer(question):
     formatted_prompt = prompt.format(question=question)
 
     # Use the LLM to generate a response
-    response = llm(formatted_prompt)
-    return response
+    response = get_llm().invoke(formatted_prompt)
+    return response.content
 
 
 # Example Usage

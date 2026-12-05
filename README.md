@@ -109,10 +109,12 @@ pixi run GIT_TOKEN_CHECK             # confirms the token is visible
 Then follow the AI-first path, which shows the core design idea: **prepare context → retrieve → reason over grounded data → make it explainable**.
 
 ```shell
-pixi run DJ_chromadb_gen_embedding   # 1. prepare: build the ChromaDB vector store
-pixi run DJ_RAG_without_memory       # 2–3. retrieve relevant context and ask a model about it
+pixi run DJ_chromadb_gen_embedding   # 1–2. prepare and retrieve: semantic search only, no token needed
+pixi run DJ_RAG_without_memory       # 1–3. same retrieval, then a model reasons over the results
 pixi run DJ_prompt_enhancer          # 4. turn a rough prompt into a reusable one (needs HF_TOKEN)
 ```
+
+`DJ_RAG_without_memory` asks for two inputs: what to search for, and the instruction to give the model. Each run builds its vector store in memory, so you don't need to run `DJ_chromadb_gen_embedding` first. It's there so you can see the retrieval step on its own.
 
 Run `pixi run DJ_explain <workflow>` before any of these to see its expected output and common errors.
 
