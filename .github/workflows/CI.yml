@@ -32,3 +32,5 @@ jobs:
       - run: pixi run DJ_list
       - run: pixi run DJ_explain --validate
       - run: pixi run DJ_explain DJ_RAG_without_memory
+      - name: Run test suite
+        run: pixi run pytest
