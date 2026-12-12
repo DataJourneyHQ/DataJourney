@@ -71,9 +71,11 @@ def explain(workflow_name, show_list, category, show_validation):
         if show_validation:
             errors = validate_workflow_catalog()
             if errors:
-                console.print("[bold red]Workflow catalog has validation errors:[/bold red]")
-                console.print(list_to_text(errors))
-                raise click.Abort()
+                console.print("[bold red]Workflow catalog validation failed.[/bold red]")
+                console.print("Fix these entries in analytics_framework/workflows/workflow_catalog.json:")
+                console.print(list_to_text(errors), markup=False)
+                console.print("\nAfter editing, run: pixi run DJ_explain --validate")
+                raise click.exceptions.Exit(1)
             console.print("[bold green]Workflow catalog looks good.[/bold green]")
             return
 
