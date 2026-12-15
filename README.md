@@ -25,9 +25,7 @@
   <a href="https://github.blog/open-source/maintainers/securing-the-supply-chain-at-scale-starting-with-71-important-open-source-projects/"><b>Official announcement</b></a>
 </p>
 
-## What Is DataJourney?
-
-DataJourney is a design-first open-source toolkit for learning how to assemble AI-powered data products.
+## What Is DataJourney (long version)?
 
 Most data and AI examples teach one tool at a time. DataJourney focuses on the system around the tool: how data is discovered, profiled, retrieved, analysed by models, turned into an interface, evaluated, and packaged so someone else can actually use it.
 
