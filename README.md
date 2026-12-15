@@ -14,8 +14,7 @@
 </p>
 
 <p align="center">
-  <b>Design AI-native data products with open-source building blocks.</b><br>
-  DataJourney teaches how data, AI and packaging fit together as one usable system.
+  Design systems that stick, yet break with grace!
 </p>
 
 <p align="center">
