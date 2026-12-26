@@ -136,6 +136,7 @@ New here? The [sprint contributor walkthrough](usage_guide/sprint_contributor_wa
 3. **Check your change** before opening a pull request:
 
    ```shell
+   pixi run DJ_test                            # test suite passes
    pixi run DJ_explain --validate              # catalog structure is valid
    pixi run DJ_explain <workflow-you-edited>   # your change reads well in the CLI
    pixi run pre-commit run --all-files         # same checks the git hooks run

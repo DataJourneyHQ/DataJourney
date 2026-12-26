@@ -61,6 +61,7 @@ deepeval = "*"
 GIT_TOKEN_CHECK = { cmd = """bash -c 'if [ -n \"$GITHUB_TOKEN\" ]; then echo \"✓ GITHUB_TOKEN set\"; else echo \"✗ Token not present\"; exit 1; fi'""" }
 DJ_package = { cmd = "pip install -e ." }
 DJ_pre_commit = { cmd = "pre-commit install" }
+DJ_test = { cmd = "pytest", depends-on = "DJ_package" }
 # applications
 DJ_dagster = { cmd = "dagit -f process.py", depends-on = "DJ_package", cwd = "analytics_framework/pipeline" }
 DJ_panel_app = { cmd = "python stock_price_twilio_app.py", depends-on = "DJ_package", cwd = "analytics_framework/dashboard" }
