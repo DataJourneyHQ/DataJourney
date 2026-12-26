@@ -100,6 +100,36 @@
         "contribution"
       ]
     },
+    "DJ_test": {
+      "title": "Run Test Suite",
+      "category": "Code Quality",
+      "status": "implemented",
+      "summary": "Installs DataJourney in editable mode if needed and runs the pytest suite.",
+      "benefit": "Verifies changes pass automated tests without needing a manual package install first.",
+      "design_principle": "Make test execution self-contained and repeatable.",
+      "command": "pixi run DJ_test",
+      "prerequisites": [
+        "Pixi installed"
+      ],
+      "inputs": [
+        "Local DataJourney source code and tests"
+      ],
+      "expected_output": [
+        "Pytest summary showing passing tests"
+      ],
+      "common_errors": [],
+      "next_steps": [
+        "DJ_explain"
+      ],
+      "related_files": [
+        "pixi.toml"
+      ],
+      "tags": [
+        "testing",
+        "quality",
+        "contribution"
+      ]
+    },
     "DJ_dagster": {
       "title": "Run Dagster Pipeline",
       "category": "Pipeline",

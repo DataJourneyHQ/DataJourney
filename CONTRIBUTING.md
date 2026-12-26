@@ -28,6 +28,7 @@ For bigger changes, open an issue first so we can agree on the approach.
 ## 3. Check your change
 
 ```shell
+pixi run DJ_test                           # run the test suite
 pixi run DJ_explain --validate             # if you edited the workflow catalog
 pixi run DJ_explain <workflow-you-edited>  # check how it reads in the CLI
 pixi run pre-commit run --all-files        # YAML/TOML syntax, whitespace, private-key detection
