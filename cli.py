@@ -22,6 +22,13 @@ console = Console()
 
 
 def read_pixi_toml():
+    """Load the workflow definitions from ``pixi.toml``.
+
+    Checks the parent directory of the ``analytics_framework`` package first
+    (the repository root in a source checkout), then one level above that
+    directory. Falls back to an empty ``tasks`` mapping when no ``pixi.toml``
+    file is found.
+    """
     candidate_paths = [
         PACKAGE_LOC.parent / "pixi.toml",
         PACKAGE_LOC.parent.parent / "pixi.toml",
