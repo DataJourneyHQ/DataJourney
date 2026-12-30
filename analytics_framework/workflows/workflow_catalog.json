@@ -349,7 +349,8 @@
         "A simple LangChain prompt"
       ],
       "expected_output": [
-        "A basic LLM response from the LangChain example"
+        "The terminal prints the heading 'AI Speaks:'.",
+        "Below it, the model explains what LangChain is and why it is useful. The wording can vary between runs."
       ],
       "common_errors": [],
       "next_steps": [
