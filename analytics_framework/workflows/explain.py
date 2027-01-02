@@ -26,7 +26,8 @@ def load_workflow_catalog(path: Path = CATALOG_PATH) -> dict:
 
 def get_workflows(catalog: dict | None = None) -> dict:
     """Return workflow metadata keyed by workflow name."""
-    catalog = catalog or load_workflow_catalog()
+    if catalog is None:
+        catalog = load_workflow_catalog()
     return catalog.get("workflows", {})
 
 
@@ -57,7 +58,8 @@ def filter_workflows_by_category(category: str, catalog: dict | None = None) -> 
 
 def validate_workflow_catalog(catalog: dict | None = None) -> list[str]:
     """Return validation errors for the workflow catalog."""
-    catalog = catalog or load_workflow_catalog()
+    if catalog is None:
+        catalog = load_workflow_catalog()
     workflows = get_workflows(catalog)
     required_fields = [
         "title",
